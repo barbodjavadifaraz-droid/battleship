@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b2d">
+  <meta name="description" content="BattleShip Online — بازی آنلاین دونفره با تاریخچه مسابقات">
+  <title>BattleShip Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="صفحه اصلی">
+      <span class="brand-mark">⚓</span>
+      <span><b>BattleShip</b><small>ONLINE ARENA</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="online-indicator"><i></i> میدان آنلاین</span>
+      <div id="userChip" class="user-chip hidden">
+        <img id="userAvatar" alt="تصویر پروفایل" src="">
+        <span id="userName">بازیکن</span>
+        <button id="signOutBtn" class="icon-button" title="خروج" aria-label="خروج">↪</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section id="configNotice" class="notice notice-warn hidden">
+      <strong>تنظیم Firebase هنوز کامل نشده است.</strong>
+      <span>فایل <code>firebase-config.js</code> را باز کن و مشخصات پروژه خودت را وارد کن. راهنما در README فارسی قرار دارد.</span>
+    </section>
+
+    <section id="authPanel" class="auth-layout">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> بازی استراتژیک دونفره</div>
+        <h1>آماده‌ای وارد<br><em>میدان دریا</em> شوی؟</h1>
+        <p>اتاق بساز، دوستت را دعوت کن، ناوگان بچین و در یک مسابقه آنلاین نوبتی رقابت کن.</p>
+        <div class="feature-row">
+          <span>✦ بازی زنده</span><span>✦ تاریخچه مسابقات</span><span>✦ پروفایل بازیکن</span>
+        </div>
+      </div>
+      <div class="auth-card glass-card">
+        <div class="card-orbit">✦</div>
+        <div class="auth-emblem">⚓</div>
+        <h2>به میدان خوش آمدی</h2>
+        <p>برای ذخیره امتیازها و بازی آنلاین وارد حساب خودت شو.</p>
+        <button id="googleSignInBtn" class="google-button" type="button">
+          <span class="google-g">G</span><span>ساخت حساب / ورود با گوگل</span><span class="button-arrow">←</span>
+        </button>
+        <div id="authStatus" class="small-status">در حال آماده‌سازی اتصال امن…</div>
+        <div class="auth-foot">ورود فقط برای ساخت پروفایل و ذخیره نتیجه مسابقه استفاده می‌شود.</div>
+      </div>
+    </section>
+
+    <section id="appShell" class="hidden">
+      <section id="lobbyView">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">فرماندهی ناوگان</div>
+            <h1>سلام، <span id="welcomeName">بازیکن</span> <span class="wave">✦</span></h1>
+            <p class="muted">برای شروع، یک اتاق تازه بساز یا با کد اتاق دوستت وارد شو.</p>
+          </div>
+          <div class="rank-badge"><span>✦</span><div><b id="rankLabel">تازه‌وارد</b><small>رتبه بازیکن</small></div></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon blue">⌁</span><div><small>کل مسابقات</small><strong id="statTotal">۰</strong></div></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><div><small>پیروزی‌ها</small><strong id="statWins">۰</strong></div></article>
+          <article class="stat-card"><span class="stat-icon orange">◎</span><div><small>درصد برد</small><strong id="statRate">۰٪</strong></div></article>
+        </div>
+
+        <div class="lobby-grid">
+          <article class="action-card create-card">
+            <div class="action-icon">＋</div>
+            <div class="card-kicker">میزبان مسابقه</div>
+            <h2>ساخت اتاق جدید</h2>
+            <p>یک اتاق خصوصی بساز و کد آن را برای بازیکن دوم بفرست.</p>
+            <button id="createRoomBtn" class="primary-button">ساخت اتاق <span>←</span></button>
+          </article>
+          <article class="action-card join-card">
+            <div class="action-icon">⌕</div>
+            <div class="card-kicker">ورود به مسابقه</div>
+            <h2>پیوستن به اتاق</h2>
+            <p>کدی را که میزبان برایت فرستاده وارد کن.</p>
+            <div class="join-controls"><input id="roomCodeInput" maxlength="6" autocomplete="off" placeholder="کد ۶ رقمی" aria-label="کد اتاق"><button id="joinRoomBtn" class="secondary-button">ورود</button></div>
+          </article>
+        </div>
+
+        <section class="history-section">
+          <div class="section-heading"><div><div class="eyebrow">گزارش عملکرد</div><h2>تاریخچه مسابقات</h2></div><span class="history-count" id="historyCount">۰ بازی</span></div>
+          <div id="historyList" class="history-list"><div class="empty-state"><span>◷</span><b>هنوز مسابقه‌ای ثبت نشده</b><small>بعد از اولین بازی، نتیجه اینجا نمایش داده می‌شود.</small></div></div>
+        </section>
+      </section>
+
+      <section id="gameView" class="hidden">
+        <div class="game-topline">
+          <button id="backToLobbyBtn" class="back-button">→ بازگشت به لابی</button>
+          <div class="room-pill">اتاق <strong id="roomCodeLabel">------</strong><button id="copyRoomBtn" title="کپی کد" aria-label="کپی کد">▣</button></div>
+        </div>
+        <div class="game-heading"><div><div class="eyebrow">ناحیه عملیاتی</div><h1>Battle <em>Station</em></h1></div><div id="gameStatusPill" class="status-pill">در انتظار بازیکن دوم</div></div>
+
+        <section id="waitingPanel" class="waiting-panel glass-card hidden">
+          <div class="radar">⌁</div><h2>اتاق ساخته شد!</h2><p>کد اتاق را برای بازیکن دوم بفرست تا به مسابقه بپیوندد.</p><div class="big-room-code" id="waitingRoomCode">------</div><button id="copyWaitingCodeBtn" class="secondary-button">کپی کد دعوت</button>
+        </section>
+
+        <section id="placementPanel" class="placement-layout hidden">
+          <div class="placement-info glass-card">
+            <div class="eyebrow">مرحله اول</div><h2>چیدمان ناوگان</h2><p>کشتی‌ها را روی صفحه خودت بچین. هر کشتی باید کامل داخل صفحه باشد و با کشتی دیگر هم‌پوشانی نداشته باشد.</p>
+            <div id="fleetList" class="fleet-list"></div>
+            <div class="placement-tools">
+              <button id="rotateBtn" class="tool-button">↻ چرخش: افقی</button>
+              <button id="randomFleetBtn" class="tool-button">✦ چیدمان خودکار</button>
+            </div>
+            <button id="readyBtn" class="primary-button" disabled>تأیید چیدمان</button>
+            <p id="placementHint" class="helper-text">یک کشتی را انتخاب کن و روی خانه شروع آن در صفحه بزن.</p>
+          </div>
+          <div class="board-card glass-card"><div class="board-title"><div><small>صفحه شما</small><h3>ناوگان من</h3></div><span class="board-tag">۱۰ × ۱۰</span></div><div id="placementBoard" class="board-grid" aria-label="صفحه چیدمان"></div></div>
+        </section>
+
+        <section id="readyWaitingPanel" class="ready-waiting glass-card hidden"><span class="loader-ring"></span><div><b>چیدمان ثبت شد</b><p>منتظر آماده شدن بازیکن دوم هستیم…</p></div></section>
+
+        <section id="battlePanel" class="battle-layout hidden">
+          <div class="turn-banner" id="turnBanner"><span class="turn-symbol">◎</span><div><b id="turnTitle">نوبت شماست</b><small id="turnSubtitle">یک خانه از صفحه حریف را انتخاب کن.</small></div><span class="turn-live">LIVE</span></div>
+          <div class="boards-grid">
+            <article class="board-card glass-card"><div class="board-title"><div><small>ناوگان خودی</small><h3 id="myBoardName">صفحه من</h3></div><span class="board-tag own-tag">دفاع</span></div><div id="myBattleBoard" class="board-grid"></div><div class="board-legend"><span><i class="legend-ship"></i> کشتی</span><span><i class="legend-hit"></i> برخورد</span><span><i class="legend-miss"></i> خطا</span></div></article>
+            <article class="board-card glass-card enemy-card"><div class="board-title"><div><small>ناوگان رقیب</small><h3 id="enemyBoardName">صفحه حریف</h3></div><span class="board-tag enemy-tag">هدف بازی</span></div><div id="enemyBattleBoard" class="board-grid"></div><div class="board-legend"><span><i class="legend-hit"></i> برخورد</span><span><i class="legend-miss"></i> خطا</span><span><i class="legend-pending"></i> در انتظار</span></div></article>
+          </div>
+          <div id="lastMoveNote" class="last-move-note">هنوز حرکتی انجام نشده است.</div>
+        </section>
+
+        <section id="finishedPanel" class="finished-panel glass-card hidden"><div class="finished-icon">✦</div><div class="eyebrow">پایان مسابقه</div><h2 id="finishedTitle">مسابقه تمام شد</h2><p id="finishedSubtitle">نتیجه در تاریخچه شما ذخیره می‌شود.</p><button id="finishedLobbyBtn" class="primary-button">بازگشت به لابی</button></section>
+      </section>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="footer"><span>BattleShip Online</span><span>ساخته‌شده برای رقابت دوستانه ✦</span></footer>
+  <script src="firebase-config.js"></script>
+  <script>
+    // Keep the sign-in control clickable even if the Firebase module fails to load.
+    // app.js installs window.battleShipSignIn when Firebase is ready.
+    document.addEventListener("DOMContentLoaded", () => {
+      const button = document.getElementById("googleSignInBtn");
+      const status = document.getElementById("authStatus");
+      if (!button) return;
+      button.disabled = false;
+      button.addEventListener("click", () => {
+        if (typeof window.battleShipSignIn === "function") {
+          window.battleShipSignIn();
+        } else {
+          status.textContent = "کد ورود بارگذاری نشده است. صفحه را تازه‌سازی کن و اتصال اینترنت را بررسی کن.";
+          status.style.color = "#ffbd72";
+        }
+      });
+    });
+  </script>
+  <script type="module" src="app.js" onerror="document.getElementById('authStatus').textContent = 'فایل برنامه بارگذاری نشد؛ اتصال اینترنت یا دسترسی به Firebase CDN را بررسی کن.';"></script>
+</body>
+</html>
